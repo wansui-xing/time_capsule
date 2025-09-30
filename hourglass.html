@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hourglass</title>
+  <link rel="stylesheet" href="hourglass.css">
+  <script src="hourglass.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>时间胶囊（倒计时版）</h1>
+      <p class="subtitle"></p>
+    </header>
+    
+    <div class="content">
+      <div class="time-control">
+        <h2 class="control-title">设置时间</h2>
+        
+        <div class="time-inputs">
+          <div class="time-input-group">
+            <label for="hours">时</label>
+            <input type="number" id="hours" class="time-input" min="0" max="23" value="0">
+          </div>
+          
+          <div class="time-input-group">
+            <label for="minutes">分</label>
+            <input type="number" id="minutes" class="time-input" min="0" max="59" value="1">
+          </div>
+          
+          <div class="time-input-group">
+            <label for="seconds">秒</label>
+            <input type="number" id="seconds" class="time-input" min="0" max="59" value="0">
+          </div>
+        </div>
+        
+        <div class="timer-display" id="timeDisplay">00:01:00</div>
+        
+        <div class="progress-container">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="reward-section">
+          <div class="reward-section-title">
+            奖励列表（每完成一次计时，获得一个奖励）
+          </div>
+          <!-- 输入区域 -->
+          <div class="reward-input-group">
+            <input 
+              type="text" 
+              id="newReward" 
+              placeholder="输入新奖励（例如：做20个俯卧撑）"
+              maxlength="50"
+              required
+            >
+            <button id="addRewardBtn" class="btn btn-primary">添加奖励</button>
+            <button id="clearAllBtn" class="btn btn-secondary">清空列表</button>
+          </div>
+
+          <!-- 动态奖励列表 -->
+          <ul id="rewardList" class="reward-list">
+            <!-- 初始示例项（可删除） -->
+            <!-- <li class="reward-item">
+              <span class="reward-text">休息5分钟</span>
+              <button class="remove-btn">×</button>
+            </li> -->
+          </ul>
+          <!-- <ul id="rewardList" class="reward-list">
+            <li>奖励1：休息5分钟</li>
+            <li>奖励2：喝一杯水</li>
+            <li>奖励3：做10个深蹲</li>
+            <li>奖励4：听一首喜欢的歌</li>
+            <li>奖励5：看一段搞笑视频</li>
+            <li>奖励6：吃一块巧克力</li>
+            <li>奖励7：伸展身体</li>
+            <li>奖励8：冥想2分钟</li>
+            <li>奖励9：写下今天的目标</li>
+            <li>奖励10：给朋友发个问候消息</li>
+          </ul> -->
+        </div>
+
+        <div class="buttons">
+          <button id="startBtn" class="btn btn-primary">开始计时</button>
+          <button id="resetBtn" class="btn btn-secondary">重置</button>
+        </div>
+      </div>
+      
+      <div class="sandglass-container">
+        <div class="sandglass">
+          <div class="glass-container">
+            <div class="upper-glass">
+              <div class="sand upper-sand" id="upperSand"></div>
+            </div>
+            <div class="neck"></div>
+            <div class="sand-flow" id="sandFlow"></div>
+            <div class="sand-particles" id="sandParticles"></div>
+            <div class="lower-glass">
+              <div class="sand lower-sand" id="lowerSand"></div>
+              <div class="sand-pile" id="sandPile"></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="status-indicator">
+          <div id="statusDot" class="status-dot"></div>
+          <span id="statusText" class="status-text">准备</span>
+        </div>
+        <div id="completedMessage" class="completed-message" style="display:none">
+          时间到了~~~
+        </div>
+      </div>
+    </div>
+    
+    <footer>
+      <p>© 2025 GQ</p>
+    </footer>
+  </div>
+</body>
+</html>
